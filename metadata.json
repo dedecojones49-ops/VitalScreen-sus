@@ -1,0 +1,10 @@
+{
+  "name": "Remix: VitalScan SUS",
+  "description": "Protótipo de análise preventiva de saúde integrado ao SUS. Ferramenta de triagem visual inteligente para pele, olhos e padrões respiratórios.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": []
+}

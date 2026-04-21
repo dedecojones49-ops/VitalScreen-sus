@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  /* Brand Colors */
+  --primary: #0066CC;
+  --primary-soft: #EBF5FF;
+  --secondary: #64748B;
+  --secondary-soft: #F1F5F9;
+  --accent: #E0E7FF;
+  
+  /* Status Colors */
+  --success: #10B981;
+  --success-soft: #ECFDF5;
+  --success-text: #065F46;
+  
+  --warning: #F59E0B;
+  --warning-soft: #FFFBEB;
+  --warning-text: #92400E;
+  
+  --error: #EF4444;
+  --error-soft: #FEF2F2;
+  --error-text: #991B1B;
+
+  /* Neutrals & Surfaces */
+  --bg-main: #F8FAFC;
+  --card: #FFFFFF;
+  --text-main: #0F172A;
+  --text-sub: #64748B;
+  --border: #E2E8F0;
+  
+  /* Shadows & Radius */
+  --radius-xl: 32px;
+  --shadow-vibrant: 0 20px 40px -15px rgba(0, 102, 204, 0.1);
+}
+
+@theme {
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-accent: var(--accent);
+  
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-text: var(--success-text);
+  
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-text: var(--warning-text);
+  
+  --color-error: var(--error);
+  --color-error-soft: var(--error-soft);
+  --color-error-text: var(--error-text);
+  
+  --color-bg-main: var(--bg-main);
+  --color-card: var(--card);
+  --color-text-main: var(--text-main);
+  --color-text-sub: var(--text-sub);
+  --color-border-subtle: var(--border);
+  
+  --radius-xl: var(--radius-xl);
+  --shadow-vibrant: var(--shadow-vibrant);
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-bg-main text-text-main selection:bg-primary/10;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .vibrant-card {
+    @apply bg-card rounded-[40px] border border-border-subtle shadow-vibrant transition-all duration-300;
+  }
+  
+  .vibrant-sidebar-item {
+    @apply flex items-center gap-3 p-4 rounded-2xl font-bold text-text-sub transition-all hover:bg-secondary-soft hover:text-primary;
+  }
+  
+  .vibrant-sidebar-item.active {
+    @apply bg-primary text-white shadow-lg shadow-primary/20;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+  }
+  .animate-shake {
+    animation: shake 0.4s ease-in-out;
+  }
+}
